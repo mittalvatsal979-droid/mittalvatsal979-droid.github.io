@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advocate Rakesh Kumar Mittal</title>
+<meta name="claude:search" content="Single-page website of Advocate Rakesh Kumar Mittal, a lawyer at the Diwani, District Court, Agra. Dark navy and brass design with a draggable, rotating 3D scales of justice, practice areas, how a case moves through court, FAQs and phone contact. Also known as a lawyer portfolio or law chamber landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Advocate Rakesh Kumar Mittal, Diwani, District Court, Agra. Civil, property, family and criminal matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Marcellus&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
+<style>
+/* Layout: a fixed WebGL stage sits behind one column of glass panels. The hero splits copy (left) from a draggable 3D scales of justice (right); on phones the scales sit above the copy and drift away as you scroll. Single deliberate dark theme: ink navy, ivory text, brass accent. */
+:root{
+  --ink:#0a1020;
+  --ink-2:#0f1830;
+  --glass:rgba(17,27,52,.58);
+  --glass-edge:rgba(242,236,220,.14);
+  --ivory:#f2ecdc;
+  --muted:#a9b1c5;
+  --brass:#c9a45a;
+  --brass-hi:#ecd49a;
+  --brass-deep:#8c6d2c;
+  --font-display:'Marcellus','Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-deva:'Noto Serif Devanagari','Mangal','Nirmala UI',serif;
+  --hdr:4.1rem;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--ivory);font:400 1rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(10,16,32,.92)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass-hi);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--gutter-l);top:-4rem;z-index:80;background:var(--brass);color:#1a1405;padding:.6rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + .6rem)}
+
+/* stage */
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0}
+.cursor-glow{position:fixed;left:0;top:0;width:34rem;height:34rem;margin:-17rem 0 0 -17rem;border-radius:50%;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(201,164,90,.16),transparent);will-change:transform}
+.page{position:relative;z-index:1;overflow-x:clip}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+
+/* glass */
+.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1px solid var(--glass-edge);border-radius:20px;box-shadow:0 24px 60px -28px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(22rem circle at var(--mx,50%) var(--my,0%),rgba(236,212,154,.13),transparent 60%)}
+.glass:hover::after{opacity:1}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.glass{background:rgba(15,24,48,.94)}}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(10,16,32,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass-edge)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--hdr)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-width:0}
+.brand svg{width:2.1rem;height:2.1rem;color:var(--brass);flex:none}
+.brand b{display:block;font:400 1.08rem/1.1 var(--font-display);letter-spacing:.02em;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:1.6rem}
+.nav a{font-size:.9rem;font-weight:500;color:var(--muted);text-decoration:none;padding:.3rem 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--ivory);border-color:var(--brass)}
+.hdr-actions{display:flex;align-items:center;gap:.6rem}
+.fs-btn{display:inline-flex;align-items:center;gap:.45rem;font:600 .85rem/1 var(--font-body);padding:.6rem .95rem;border-radius:999px;border:1px solid var(--glass-edge);background:rgba(242,236,220,.07);color:var(--ivory);cursor:pointer}
+.fs-btn:hover{border-color:var(--brass)}
+.fs-btn svg{width:1rem;height:1rem;flex:none}
+@media (max-width:520px){.fs-btn span{display:none}.fs-btn{padding:.6rem}}
+@media (max-width:860px){.nav{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font:600 .95rem/1 var(--font-body);padding:.95rem 1.5rem;border-radius:999px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:1.05rem;height:1.05rem;flex:none}
+.btn-primary{background:linear-gradient(180deg,var(--brass-hi),var(--brass));color:#1a1405;box-shadow:0 10px 30px -10px rgba(201,164,90,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(201,164,90,.75)}
+.btn-ghost{background:rgba(242,236,220,.06);border-color:var(--glass-edge);color:var(--ivory)}
+.btn-ghost:hover{background:rgba(242,236,220,.12);border-color:rgba(236,212,154,.5)}
+.btn-sm{padding:.6rem 1.05rem;font-size:.85rem}
+
+/* type */
+.eyebrow{font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-hi)}
+.deva{font-family:var(--font-deva);font-weight:500;color:var(--brass-hi)}
+.muted{color:var(--muted)}
+h1{font-size:clamp(2.5rem,5.2vw,4.9rem);line-height:1.04}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.12}
+h3{font-size:1.28rem;line-height:1.25}
+.section{padding-block:clamp(3.8rem,8vw,6.5rem)}
+.section-head{display:grid;gap:.8rem;max-width:42rem;margin-bottom:clamp(1.8rem,4vw,3rem)}
+section[id]{scroll-margin-top:calc(var(--hdr) + 1rem)}
+
+/* hero */
+.hero{min-height:calc(100svh - var(--hdr));display:grid;align-items:center;padding-block:2rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2rem;align-items:center}
+.hero-copy{display:grid;gap:1.35rem;justify-items:start}
+.hero-copy .lead{font-size:clamp(1.15rem,1.9vw,1.4rem);line-height:1.45;max-width:30rem}
+.hero-copy .sub{max-width:31rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.4rem}
+.alt-num{font-size:.9rem;color:var(--muted)}
+.alt-num a{color:var(--ivory);text-decoration-color:var(--brass);text-underline-offset:4px}
+.hero-art{position:relative;min-height:min(64svh,580px);touch-action:pan-y;cursor:grab;border-radius:24px;user-select:none;-webkit-user-select:none}
+.hero-art.grabbing{cursor:grabbing}
+.art-controls{position:absolute;left:50%;bottom:.4rem;transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;padding:.35rem;border-radius:999px;background:rgba(10,16,32,.55);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.art-controls span{padding:0 .4rem}
+.art-controls button{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--glass-edge);background:rgba(242,236,220,.07);color:var(--ivory);cursor:pointer;display:grid;place-items:center;padding:0}
+.art-controls button:hover{border-color:var(--brass)}
+.art-controls svg{width:1rem;height:1rem}
+.fallback-art{display:none;position:absolute;inset:0;place-items:center;color:var(--brass)}
+.fallback-art svg{width:min(78%,22rem);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.no-3d .fallback-art{display:grid}
+.no-3d .art-controls{display:none}
+@media (max-width:899px){
+  .hero{align-items:start;padding-block:0 2rem}
+  .hero-grid{grid-template-columns:1fr;gap:.5rem}
+  .hero-art{order:-1;min-height:min(44svh,380px)}
+}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:899px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards,.cards.four{grid-template-columns:1fr}}
+.cards>li{list-style:none;min-width:0}
+.cards{margin:0;padding:0}
+.card{height:100%;padding:1.6rem;display:grid;gap:.85rem;align-content:start}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .28s ease-out}
+.icon{width:2.9rem;height:2.9rem;border-radius:14px;display:grid;place-items:center;color:var(--brass-hi);background:linear-gradient(145deg,rgba(201,164,90,.22),rgba(201,164,90,.05));border:1px solid rgba(201,164,90,.35)}
+.icon svg{width:1.45rem;height:1.45rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted);font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 0;padding:0;list-style:none}
+.tags li{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-hi);border:1px solid rgba(201,164,90,.3);padding:.2rem .6rem;border-radius:999px}
+
+/* process */
+.process{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+@media (max-width:899px){.process{grid-template-columns:1fr}}
+.process-side{display:grid;gap:1.4rem}
+.checklist{padding:1.6rem;display:grid;gap:1rem}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.checklist li{display:grid;grid-template-columns:1.3rem 1fr;gap:.7rem;color:var(--ivory);font-size:.96rem}
+.checklist li::before{content:"";width:1.3rem;height:1.3rem;margin-top:.15rem;border-radius:50%;border:1px solid var(--brass);background:radial-gradient(circle,var(--brass) 0 28%,transparent 32%)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:1.5rem;top:1.5rem;bottom:1.5rem;width:1px;background:linear-gradient(var(--brass),rgba(201,164,90,.05))}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;align-items:start;position:relative}
+.steps>li::before{content:counter(s);width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;font:400 1.15rem var(--font-display);color:var(--brass-hi);border:1px solid var(--brass);background:var(--ink-2);position:relative;z-index:1}
+.step-body{padding:1.2rem 1.4rem;display:grid;gap:.35rem}
+.step-body p{color:var(--muted);font-size:.96rem}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:52rem}
+details.glass{padding:0}
+summary{list-style:none;cursor:pointer;padding:1.15rem 3.2rem 1.15rem 1.4rem;font:400 1.15rem/1.35 var(--font-display);position:relative;border-radius:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:1.4rem;top:50%;width:.6rem;height:.6rem;margin-top:-.45rem;border-right:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-.15rem}
+details .ans{padding:0 1.4rem 1.3rem;color:var(--muted);max-width:44rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,3rem);padding:clamp(1.5rem,4vw,3rem)}
+@media (max-width:899px){.contact{grid-template-columns:1fr}}
+.contact-copy{display:grid;gap:.9rem;align-content:start}
+.contact-list{display:grid;gap:.8rem;min-width:0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.6rem;align-items:center;padding:1rem 1.1rem;border:1px solid var(--glass-edge);border-radius:16px;background:rgba(10,16,32,.45)}
+.line .label{grid-column:1/-1;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-hi)}
+.line .num{font:400 clamp(1.25rem,3vw,1.6rem)/1.2 var(--font-display);letter-spacing:.02em;min-width:0;overflow-wrap:anywhere}
+.line.addr{grid-template-columns:minmax(0,1fr) auto}
+.line.addr .num{font-size:1.2rem}
+@media (max-width:480px){.line{grid-template-columns:1fr 1fr}.line .num{grid-column:1/-1}.line.addr{grid-template-columns:1fr}}
+.copy{font:600 .82rem var(--font-body);padding:.6rem 1rem;border-radius:999px;border:1px solid var(--glass-edge);background:transparent;color:var(--ivory);cursor:pointer;min-width:5.2rem}
+.copy:hover{border-color:var(--brass)}
+
+/* whatsapp form */
+.msg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3rem);padding:clamp(1.5rem,4vw,3rem)}
+@media (max-width:899px){.msg{grid-template-columns:1fr}}
+.msg-copy{display:grid;gap:.9rem;align-content:start}
+.msg-copy ul{margin:.3rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.92rem;color:var(--muted)}
+.msg-copy li{padding-left:1.1rem;position:relative}
+.msg-copy li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;height:.4rem;border-radius:50%;background:var(--brass)}
+.msg-form{display:grid;gap:1rem;min-width:0}
+.field{display:grid;gap:.4rem;min-width:0}
+.field label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-hi);font-weight:600}
+.field input,.field select,.field textarea{width:100%;font:400 1rem/1.5 var(--font-body);color:var(--ivory);background:rgba(10,16,32,.6);border:1px solid var(--glass-edge);border-radius:14px;padding:.85rem 1rem}
+.field select option{background:#0f1830;color:#f2ecdc}
+.field textarea{min-height:9.5rem;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(169,177,197,.7)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass-hi);outline-offset:1px;border-color:transparent}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:560px){.field-row{grid-template-columns:1fr}}
+.count{font-size:.78rem;color:var(--muted);justify-self:end}
+.wa-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.btn-wa{background:linear-gradient(180deg,#34d27a,#1fae5f);color:#04200f;box-shadow:0 10px 30px -10px rgba(37,211,102,.55)}
+.btn-wa:hover{transform:translateY(-2px)}
+.btn-wa[aria-disabled="true"]{opacity:.45;pointer-events:none;box-shadow:none}
+.form-note{font-size:.85rem;color:var(--muted)}
+.wa-status{font-size:.9rem;color:var(--brass-hi);min-height:1.4em}
+
+/* footer */
+footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem + 0px);background:rgba(10,16,32,.7)}
+.foot{display:grid;gap:.8rem;max-width:60rem}
+.foot p{font-size:.82rem;color:var(--muted)}
+
+/* reveals: scroll-driven where supported, plainly visible everywhere else */
+@keyframes rise{from{opacity:0;transform:perspective(900px) translate3d(0,48px,-70px) rotateX(14deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 4% entry 52%}
+    .reveal.d1{animation-range:entry 8% entry 56%}
+    .reveal.d2{animation-range:entry 12% entry 60%}
+  }
+}
+@media (prefers-reduced-motion:reduce){.tilt{transition:none}}
+</style>
+</head>
+<body>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<div class="page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap hdr-in">
+      <a class="brand" href="#top" aria-label="Advocate Rakesh Kumar Mittal, home">
+        <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M100 30v128M70 172h60M58 52h84"/><circle cx="100" cy="30" r="8"/><path d="M58 52L34 106M58 52l24 54M142 52l-24 54M142 52l24 54M34 106h48c0 16-10 24-24 24s-24-8-24-24zM118 106h48c0 16-10 24-24 24s-24-8-24-24z"/></svg>
+        <span><b>Rakesh Kumar Mittal</b><small>Advocate · Agra</small></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#practice">Practice</a>
+        <a href="#process">Process</a>
+        <a href="#principles">Principles</a>
+        <a href="#faq">FAQ</a>
+        <a href="#message">Message</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hdr-actions">
+      <button type="button" class="fs-btn" id="fs-btn" aria-label="Toggle full screen" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span id="fs-label">Full screen</span>
+      </button>
+      <a class="btn btn-primary btn-sm" href="tel:+919219287267">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Call now
+      </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Advocate · Diwani, District Court, Agra</p>
+            <p class="deva" lang="hi">अधिवक्ता राकेश कुमार मित्तल</p>
+            <h1>Rakesh Kumar Mittal</h1>
+            <p class="lead">Clear advice and careful advocacy before the Diwani courts and District Court, Agra.</p>
+            <p class="sub">Civil, property, family and criminal matters, handled with preparation and plain speaking. Bring your papers and leave knowing where you stand and what comes next.</p>
+            <div class="cta">
+              <a class="btn btn-primary" href="tel:+919219287267">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                Call 92192 87267
+              </a>
+              <a class="btn btn-ghost" href="#contact">Find the chamber</a>
+            </div>
+            <p class="alt-num">Second number: <a href="tel:+918077044658">80770 44658</a></p>
+          </div>
+
+          <div class="hero-art" id="hero-art" tabindex="0" role="group" aria-label="Interactive 3D scales of justice. Drag sideways, or use the left and right arrow keys, to rotate it.">
+            <div class="fallback-art" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M100 30v128M70 172h60M58 52h84"/><circle cx="100" cy="30" r="5"/><path d="M58 52L34 106M58 52l24 54M142 52l-24 54M142 52l24 54M34 106h48c0 16-10 24-24 24s-24-8-24-24zM118 106h48c0 16-10 24-24 24s-24-8-24-24z"/></svg>
+            </div>
+            <div class="art-controls">
+              <button type="button" id="rot-l" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <span>Drag to rotate</span>
+              <button type="button" id="rot-r" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Areas of practice</p>
+          <h2>Matters handled from first notice to final order</h2>
+          <p class="muted">Every case turns on its own facts. These are the kinds of matters brought to the chamber most often. Call to talk through yours.</p>
+        </div>
+        <ul class="cards">
+          <li class="reveal"><article class="card glass tilt">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>
+            <h3>Civil suits</h3>
+            <p>Money recovery, injunctions, specific performance and declarations of rights, filed and defended in the civil courts.</p>
+            <ul class="tags"><li>Plaint</li><li>Written statement</li><li>Injunction</li></ul>
+          </article></li>
+          <li class="reveal d1"><article class="card glass tilt">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+            <h3>Property and land</h3>
+            <p>Title, possession, partition, tenancy and boundary disputes, with a careful read of registries and revenue records.</p>
+            <ul class="tags"><li>Registry</li><li>Khatauni</li><li>Partition</li></ul>
+          </article></li>
+          <li class="reveal d2"><article class="card glass tilt">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M14.5 15c.8-.4 1.6-.5 2.5-.5 2.6 0 4.5 1.8 4.5 4.5"/></svg></span>
+            <h3>Family matters</h3>
+            <p>Divorce, maintenance, custody and domestic disputes, handled with discretion and a lean toward settlement where it serves you.</p>
+            <ul class="tags"><li>Divorce</li><li>Maintenance</li><li>Custody</li></ul>
+          </article></li>
+          <li class="reveal"><article class="card glass tilt">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>Criminal and bail</h3>
+            <p>Bail applications and defence at trial, with prompt action when someone's liberty is at stake.</p>
+            <ul class="tags"><li>Bail</li><li>FIR</li><li>Trial</li></ul>
+          </article></li>
+          <li class="reveal d1"><article class="card glass tilt">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h3M7 14h6"/><path d="M16 15c.6-1 1.4-1 2-.2"/></svg></span>
+            <h3>Cheque dishonour</h3>
+            <p>Legal notice, complaint and defence in cheque bounce cases under the Negotiable Instruments Act.</p>
+            <ul class="tags"><li>Notice</li><li>Section 138</li><li>Complaint</li></ul>
+          </article></li>
+          <li class="reveal d2"><article class="card glass tilt">
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></span>
+            <h3>Wills and documents</h3>
+            <p>Drafting of wills, agreements, sale and gift deeds, plus succession and probate matters.</p>
+            <ul class="tags"><li>Will</li><li>Agreements</li><li>Succession</li></ul>
+          </article></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="process">
+          <div class="process-side">
+            <div class="section-head reveal" style="margin-bottom:0">
+              <p class="eyebrow">How a matter moves</p>
+              <h2>Five stages, explained as you go</h2>
+              <p class="muted">Court work has its own pace. Knowing the stages makes the waiting easier to understand.</p>
+            </div>
+            <div class="checklist glass reveal d1">
+              <h3>Bring to the first meeting</h3>
+              <ul>
+                <li>Photo ID and address proof</li>
+                <li>Property papers, registry or khatauni, if the matter involves land</li>
+                <li>Notices, agreements, cheques and bank memos</li>
+                <li>Earlier court orders and the case number (CNR), if a case is already running</li>
+                <li>A short written timeline of events, even in rough notes</li>
+              </ul>
+            </div>
+          </div>
+          <ol class="steps">
+            <li class="reveal"><div class="step-body glass"><h3>First meeting</h3><p>You share the facts and your papers. You hear a plain assessment of your position and the likely route ahead.</p></div></li>
+            <li class="reveal d1"><div class="step-body glass"><h3>Notice or filing</h3><p>A legal notice goes out, or the plaint, complaint or application is drafted and filed once the vakalatnama is signed.</p></div></li>
+            <li class="reveal d1"><div class="step-body glass"><h3>Pleadings and evidence</h3><p>The written statement, documents and witnesses are put on record. Each date is explained to you.</p></div></li>
+            <li class="reveal d2"><div class="step-body glass"><h3>Arguments</h3><p>Final arguments are prepared against the record, so the court sees your case clearly and in order.</p></div></li>
+            <li class="reveal d2"><div class="step-body glass"><h3>Order and next steps</h3><p>After judgment, options such as appeal, execution or settlement are discussed with you before anything is decided.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Principles</p>
+          <h2>What you can expect when you instruct him</h2>
+        </div>
+        <ul class="cards four">
+          <li class="reveal"><article class="card glass tilt"><h3>Plain language</h3><p>Every step and every date is explained in words you can follow.</p></article></li>
+          <li class="reveal d1"><article class="card glass tilt"><h3>Honest expectations</h3><p>No promised outcomes. You hear the strengths, the risks and a realistic view of timelines.</p></article></li>
+          <li class="reveal d1"><article class="card glass tilt"><h3>Kept informed</h3><p>After each hearing you can ask what happened and what the next date is for.</p></article></li>
+          <li class="reveal d2"><article class="card glass tilt"><h3>Confidential</h3><p>What you tell your advocate stays between you and him.</p></article></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Questions</p>
+          <h2>Before you call</h2>
+        </div>
+        <div class="faq">
+          <details class="glass reveal" name="faq" open><summary>How do I arrange a first meeting?</summary><p class="ans">Call 92192 87267 or 80770 44658 and describe your matter in a line or two. The chamber is at Diwani, District Court, Agra. Timing is confirmed on the call.</p></details>
+          <details class="glass reveal d1" name="faq"><summary>What should I bring?</summary><p class="ans">A photo ID, every paper connected to the matter and a short written timeline. The checklist under "How a matter moves" covers the usual documents.</p></details>
+          <details class="glass reveal d1" name="faq"><summary>Can you tell me how long my case will take?</summary><p class="ans">Not with certainty. Timelines depend on the court, the kind of case and how many dates are needed. After seeing your papers you will get a realistic range.</p></details>
+          <details class="glass reveal d1" name="faq"><summary>Will you guarantee the result?</summary><p class="ans">No advocate can honestly promise a result. You will get a clear view of the strengths, the risks and your options.</p></details>
+          <details class="glass reveal d2" name="faq"><summary>Is what I tell you confidential?</summary><p class="ans">Yes. Communication between a client and their advocate is confidential and protected by law.</p></details>
+          <details class="glass reveal d2" name="faq"><summary>How are fees decided?</summary><p class="ans">Fees depend on the kind of matter and the work involved. They are discussed openly at the first meeting, before you decide to go ahead.</p></details>
+          <details class="glass reveal d2" name="faq"><summary>Which courts does the practice cover?</summary><p class="ans">The practice is based at the District Court, Agra, including the Diwani courts. If your matter is in another court, ask on the call.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="message">
+      <div class="wrap">
+        <div class="msg glass reveal">
+          <div class="msg-copy">
+            <p class="eyebrow">Describe your dispute</p>
+            <h2>Send your matter on WhatsApp</h2>
+            <p class="deva" lang="hi">अपना विवाद यहाँ लिखें</p>
+            <p class="muted">Write a short summary of your dispute. The button opens WhatsApp with your message already typed. You review it and press Send there.</p>
+            <ul>
+              <li>Keep it to the key facts: who, what, when and where.</li>
+              <li>Do not send passwords, OTPs or bank details.</li>
+              <li>A reply is not instant. For anything urgent, call.</li>
+            </ul>
+          </div>
+          <form class="msg-form" id="wa-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="wa-name">Your name</label>
+                <input id="wa-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Full name">
+              </div>
+              <div class="field">
+                <label for="wa-type">Type of matter</label>
+                <select id="wa-type" name="type">
+                  <option>Civil suit</option>
+                  <option>Property or land</option>
+                  <option>Family matter</option>
+                  <option>Criminal or bail</option>
+                  <option>Cheque dishonour</option>
+                  <option>Will or documents</option>
+                  <option selected>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wa-text">Your dispute</label>
+              <textarea id="wa-text" name="dispute" maxlength="1200" placeholder="Example: My neighbour has built a wall on my plot in Agra. I have the registry. He ignored two requests to remove it." required></textarea>
+              <span class="count" id="wa-count" aria-hidden="true">0 / 1200</span>
+            </div>
+            <div class="wa-actions">
+              <a class="btn btn-wa" id="wa-link" href="#message" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.2c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z"/></svg>
+                Open in WhatsApp
+              </a>
+              <button type="button" class="btn btn-ghost" id="wa-copy">Copy message</button>
+            </div>
+            <p class="wa-status" id="wa-status" role="status" aria-live="polite"></p>
+            <p class="form-note">This opens WhatsApp on your device. Nothing is sent until you press Send in WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact glass reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">Contact</p>
+            <h2>Speak to the advocate</h2>
+            <p class="deva" lang="hi">आज ही बात करें</p>
+            <p class="muted">Call with a line or two about your matter. Bring your papers to the chamber once a time is fixed.</p>
+          </div>
+          <div class="contact-list">
+            <div class="line">
+              <span class="label">Phone</span>
+              <span class="num">+91 92192 87267</span>
+              <a class="btn btn-primary btn-sm" href="tel:+919219287267">Call</a>
+              <button class="copy" type="button" data-copy="+91 92192 87267">Copy</button>
+            </div>
+            <div class="line">
+              <span class="label">Phone</span>
+              <span class="num">+91 80770 44658</span>
+              <a class="btn btn-primary btn-sm" href="tel:+918077044658">Call</a>
+              <button class="copy" type="button" data-copy="+91 80770 44658">Copy</button>
+            </div>
+            <div class="line addr">
+              <span class="label">Chamber</span>
+              <span class="num">Diwani, District Court, Agra, Uttar Pradesh</span>
+              <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Diwani+District+Court+Agra" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+            <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© <span id="yr">2026</span> Advocate Rakesh Kumar Mittal · Diwani, District Court, Agra</p>
+      <p>This website provides information about the advocate and is not an advertisement or a solicitation of work. Its content is general information and not legal advice. Using this site does not create an advocate-client relationship.</p>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* full screen toggle */
+  var fsBtn = document.getElementById('fs-btn'), fsLabel = document.getElementById('fs-label');
+  var fsRoot = document.documentElement;
+  var canFs = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);
+  if (fsBtn && canFs) {
+    fsBtn.hidden = false;
+    var isFs = function(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+    var syncFs = function(){ fsLabel.textContent = isFs() ? 'Exit full screen' : 'Full screen'; };
+    fsBtn.addEventListener('click', function(){
+      try {
+        var p;
+        if (isFs()) { p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+        else { p = (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen).call(fsRoot); }
+        if (p && p.catch) p.catch(function(){ fsLabel.textContent = 'Not available here'; setTimeout(syncFs, 2000); });
+      } catch (e) { fsLabel.textContent = 'Not available here'; setTimeout(syncFs, 2000); }
+    });
+    document.addEventListener('fullscreenchange', syncFs);
+    document.addEventListener('webkitfullscreenchange', syncFs);
+  }
+
+  /* copy buttons */
+  var statusEl = document.getElementById('copy-status');
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var txt = btn.getAttribute('data-copy');
+      function fallback(){
+        var el = btn.closest('.line').querySelector('.num');
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected';
+        statusEl.textContent = 'Number selected. Copy it with your keyboard.';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
+      }
+      function done(){
+        btn.textContent = 'Copied';
+        statusEl.textContent = txt + ' copied';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  });
+
+  /* whatsapp message builder */
+  (function(){
+    var WA_NUMBER = '919219287267'; /* country code + number, digits only */
+    var form = document.getElementById('wa-form');
+    if (!form) return;
+    var nameEl = document.getElementById('wa-name');
+    var typeEl = document.getElementById('wa-type');
+    var textEl = document.getElementById('wa-text');
+    var countEl = document.getElementById('wa-count');
+    var link = document.getElementById('wa-link');
+    var copyBtn = document.getElementById('wa-copy');
+    var stat = document.getElementById('wa-status');
+    function build(){
+      var nm = nameEl.value.trim(), tx = textEl.value.trim();
+      var lines = ['Namaste Advocate Rakesh Kumar Mittal ji,', 'I would like to discuss a legal matter.', ''];
+      if (nm) lines.push('Name: ' + nm);
+      lines.push('Type of matter: ' + typeEl.value);
+      lines.push('Details: ' + tx);
+      return lines.join('\n');
+    }
+    function refresh(){
+      var ok = textEl.value.trim().length >= 5;
+      countEl.textContent = textEl.value.length + ' / 1200';
+      link.href = ok ? 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(build()) : '#message';
+      link.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      link.tabIndex = ok ? 0 : -1;
+    }
+    ['input','change'].forEach(function(ev){ form.addEventListener(ev, refresh); });
+    form.addEventListener('submit', function(e){ e.preventDefault(); });
+    link.addEventListener('click', function(e){
+      if (link.getAttribute('aria-disabled') === 'true') { e.preventDefault(); stat.textContent = 'Please describe your dispute first.'; textEl.focus(); return; }
+      stat.textContent = 'WhatsApp should open in a new tab with your message ready. Press Send there to deliver it.';
+    });
+    copyBtn.addEventListener('click', function(){
+      if (textEl.value.trim().length < 5) { stat.textContent = 'Please describe your dispute first.'; textEl.focus(); return; }
+      var msg = build();
+      function ok(){ stat.textContent = 'Message copied. Paste it into WhatsApp and send it to 92192 87267.'; }
+      function no(){ textEl.focus(); textEl.select(); stat.textContent = 'Could not copy automatically. Your text is selected, copy it with your keyboard.'; }
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(ok, no); else no(); } catch (x) { no(); }
+    });
+    refresh();
+  })();
+
+  /* pointer sheen + card tilt */
+  document.querySelectorAll('.glass').forEach(function(el){
+    el.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', (px*100).toFixed(1) + '%');
+      el.style.setProperty('--my', (py*100).toFixed(1) + '%');
+      if (!reduce && el.classList.contains('tilt')) {
+        el.style.setProperty('--ry', ((px-.5)*9).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((.5-py)*7).toFixed(2) + 'deg');
+      }
+    });
+    el.addEventListener('pointerleave', function(){
+      el.style.setProperty('--rx','0deg'); el.style.setProperty('--ry','0deg');
+    });
+  });
+
+  /* cursor glow */
+  var pointer = {x:0, y:0};
+  var glow = document.getElementById('glow');
+  var gx = innerWidth/2, gy = innerHeight/2, gtx = gx, gty = gy;
+  if (fine && !reduce) {
+    glow.style.opacity = 1;
+    window.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      gtx = e.clientX; gty = e.clientY;
+      pointer.x = (e.clientX/innerWidth - .5) * 2;
+      pointer.y = (e.clientY/innerHeight - .5) * 2;
+    }, {passive:true});
+  }
+
+  /* 3D stage */
+  var canvas = document.getElementById('stage');
+  var art = document.getElementById('hero-art');
+  var T = window.THREE;
+  if (!canvas || !T) { root.classList.add('no-3d'); return; }
+  var renderer;
+  try {
+    renderer = new T.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  } catch (err) { root.classList.add('no-3d'); return; }
+
+  try {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.setClearColor(0x000000, 0);
+
+    var scene = new T.Scene();
+    var camera = new T.PerspectiveCamera(35, 1, 0.1, 80);
+    camera.position.set(0, 4.2, 12.4);
+    camera.lookAt(0, 1.9, 0);
+
+    /* studio environment: soft boxes reflected by the brass */
+    var envScene = new T.Scene();
+    envScene.background = new T.Color(0x0a1228);
+    function panel(w,h,color,k,pos,rot){
+      var m = new T.Mesh(new T.PlaneGeometry(w,h), new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(k), side:T.DoubleSide}));
+      m.position.set(pos[0],pos[1],pos[2]); m.rotation.set(rot[0],rot[1],rot[2]); envScene.add(m);
+    }
+    panel(14,14,0xfff1d6,2.2,[0,9,0],[Math.PI/2,0,0]);
+    panel(3,12,0xffd69a,3.2,[-9,3,3],[0,Math.PI/2,0]);
+    panel(3,12,0x7f9bff,2,[9,3,-2],[0,-Math.PI/2,0]);
+    panel(16,6,0xb8c6ff,0.5,[0,2,-10],[0,0,0]);
+    panel(10,4,0xffe3b8,1.4,[0,3,10],[0,Math.PI,0]);
+    var pm = new T.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(envScene, 0.03).texture;
+    pm.dispose();
+
+    var gold = new T.MeshStandardMaterial({color:0xc58f24, metalness:1, roughness:0.3});
+    var goldSoft = new T.MeshStandardMaterial({color:0x9c7425, metalness:1, roughness:0.42});
+    var goldTwo = new T.MeshStandardMaterial({color:0xc58f24, metalness:1, roughness:0.32, side:T.DoubleSide});
+    var marble = new T.MeshPhysicalMaterial({color:0x0b1226, metalness:0.1, roughness:0.4, clearcoat:0.5, clearcoatRoughness:0.25, envMapIntensity:0.3});
+
+    var rig = new T.Group();
+    var spin = new T.Group();
+    rig.add(spin); scene.add(rig);
+    function add(mesh, parent){ mesh.castShadow = true; mesh.receiveShadow = true; (parent || spin).add(mesh); return mesh; }
+
+    /* pedestal and column */
+    add(new T.Mesh(new T.CylinderGeometry(1.75,1.9,0.2,72), marble)).position.y = 0.1;
+    add(new T.Mesh(new T.CylinderGeometry(1.25,1.45,0.22,72), goldSoft)).position.y = 0.31;
+    add(new T.Mesh(new T.CylinderGeometry(0.9,1.05,0.16,64), marble)).position.y = 0.5;
+    var prof = [[0.46,0.58],[0.46,0.64],[0.32,0.72],[0.24,0.86],[0.17,1.1],[0.135,1.5],[0.125,2.2],[0.135,2.9],[0.17,3.3],[0.2,3.46],[0.26,3.52],[0.26,3.6],[0.16,3.66],[0.0,3.7]]
+      .map(function(p){ return new T.Vector2(p[0], p[1]); });
+    add(new T.Mesh(new T.LatheGeometry(prof, 56), gold));
+    [1.35, 2.55].forEach(function(y){
+      var ring = add(new T.Mesh(new T.TorusGeometry(0.17,0.04,16,48), gold));
+      ring.rotation.x = Math.PI/2; ring.position.y = y;
+    });
+    var housing = add(new T.Mesh(new T.SphereGeometry(0.24,40,28), gold)); housing.position.y = 3.9;
+    var tip = add(new T.Mesh(new T.ConeGeometry(0.07,0.32,24), gold)); tip.position.y = 4.26;
+
+    /* beam */
+    var beam = new T.Group(); beam.position.set(0,3.9,0); spin.add(beam);
+    var bar = add(new T.Mesh(new T.CylinderGeometry(0.06,0.06,4.2,24), gold), beam); bar.rotation.z = Math.PI/2;
+    var core = add(new T.Mesh(new T.SphereGeometry(0.2,32,24), gold), beam); core.scale.set(1.7,0.62,0.7);
+    var crown = add(new T.Mesh(new T.OctahedronGeometry(0.14), gold), beam); crown.position.y = 0.26; crown.scale.y = 1.7;
+    var needle = add(new T.Mesh(new T.ConeGeometry(0.035,0.55,14), gold), beam); needle.position.y = -0.38; needle.rotation.x = Math.PI;
+    [-2.1, 2.1].forEach(function(x){
+      var knob = add(new T.Mesh(new T.SphereGeometry(0.12,24,18), gold), beam); knob.position.x = x;
+      var cap = add(new T.Mesh(new T.TorusGeometry(0.11,0.025,10,32), gold), beam); cap.position.x = x * 0.92; cap.rotation.y = Math.PI/2;
+    });
+
+    /* pans on three rods each */
+    function rod(a,b,r,parent){
+      var d = new T.Vector3().subVectors(b,a), len = d.length();
+      var m = new T.Mesh(new T.CylinderGeometry(r,r,len,8), gold);
+      m.position.copy(a).addScaledVector(d,0.5);
+      m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), d.clone().normalize());
+      m.castShadow = true; parent.add(m);
+    }
+    function makePan(){
+      var g = new T.Group();
+      var hook = new T.Mesh(new T.TorusGeometry(0.09,0.022,12,32), gold); hook.castShadow = true; g.add(hook);
+      var RR = 1.06, RY = -1.39, i, a, p;
+      for (i = 0; i < 3; i++) {
+        a = i * Math.PI * 2 / 3 + Math.PI/6;
+        p = new T.Vector3(Math.cos(a)*RR, RY, Math.sin(a)*RR);
+        rod(new T.Vector3(0,-0.09,0), p, 0.016, g);
+        var lug = new T.Mesh(new T.SphereGeometry(0.05,12,10), gold); lug.position.copy(p); lug.castShadow = true; g.add(lug);
+      }
+      var bp = [[0.0,-1.66],[0.35,-1.645],[0.7,-1.59],[0.93,-1.5],[1.03,-1.42],[1.06,-1.39]].map(function(q){ return new T.Vector2(q[0], q[1]); });
+      var bowl = new T.Mesh(new T.LatheGeometry(bp, 64), goldTwo); bowl.castShadow = true; bowl.receiveShadow = true; g.add(bowl);
+      var rim = new T.Mesh(new T.TorusGeometry(1.06,0.03,12,72), gold); rim.rotation.x = Math.PI/2; rim.position.y = RY; rim.castShadow = true; g.add(rim);
+      spin.add(g);
+      return g;
+    }
+    var panL = makePan(), panR = makePan();
+    var ARM = 2.1;
+    function placePans(a){
+      var s = Math.sin(a), c = Math.cos(a);
+      panR.position.set(ARM*c, beam.position.y + ARM*s, 0);
+      panL.position.set(-ARM*c, beam.position.y - ARM*s, 0);
+    }
+
+    /* ground shadow and warm glow */
+    var ground = new T.Mesh(new T.PlaneGeometry(40,40), new T.ShadowMaterial({opacity:0.4}));
+    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; rig.add(ground);
+    var gc = document.createElement('canvas'); gc.width = gc.height = 256;
+    var gctx = gc.getContext('2d'), grd = gctx.createRadialGradient(128,128,0,128,128,128);
+    grd.addColorStop(0,'rgba(236,212,154,0.55)'); grd.addColorStop(0.45,'rgba(201,164,90,0.16)'); grd.addColorStop(1,'rgba(201,164,90,0)');
+    gctx.fillStyle = grd; gctx.fillRect(0,0,256,256);
+    var gtex = new T.CanvasTexture(gc); gtex.encoding = T.sRGBEncoding;
+    var halo = new T.Mesh(new T.PlaneGeometry(11,11), new T.MeshBasicMaterial({map:gtex, transparent:true, depthWrite:false, blending:T.AdditiveBlending}));
+    halo.rotation.x = -Math.PI/2; halo.position.y = 0.02; rig.add(halo);
+
+    /* lights */
+    scene.add(new T.HemisphereLight(0xaec3ff, 0x0a1020, 0.55));
+    var key = new T.DirectionalLight(0xfff0d4, 2.1);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048,2048);
+    var sc2 = key.shadow.camera; sc2.left = -6.5; sc2.right = 6.5; sc2.top = 6.5; sc2.bottom = -6.5; sc2.near = 1; sc2.far = 34;
+    key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+    scene.add(key); scene.add(key.target);
+    var rimLight = new T.PointLight(0x7390ff, 1.5, 32); rimLight.position.set(6,5,-6); scene.add(rimLight);
+    var fill = new T.PointLight(0xffd9a0, 0.9, 30); fill.position.set(4,2.5,7); scene.add(fill);
+
+    /* gold dust */
+    var N = 240, dp = new Float32Array(N*3), i;
+    for (i = 0; i < N; i++) { dp[i*3] = (Math.random()-.5)*26; dp[i*3+1] = Math.random()*12 - 2; dp[i*3+2] = (Math.random()-.5)*14 - 2; }
+    var dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp,3));
+    var dust = new T.Points(dg, new T.PointsMaterial({color:0xe9cf94, size:0.05, transparent:true, opacity:0.5, depthWrite:false, blending:T.AdditiveBlending}));
+    scene.add(dust);
+
+    /* layout */
+    var halfH, halfW, mobile, baseScale = 1, baseX = 0, baseY = 0;
+    function layout(){
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      halfH = Math.tan(camera.fov * Math.PI / 360) * camera.position.z;
+      halfW = halfH * camera.aspect;
+      mobile = w < 900;
+      if (mobile) {
+        baseScale = Math.min(1.05, (halfW*2*0.9)/6.5);
+        baseX = 0;
+        baseY = 1.9 + 0.40*halfH - 2.1*baseScale;
+      } else {
+        baseScale = Math.min((halfW*0.86)/6.5, (halfH*2*0.7)/4.7, 1.15);
+        baseX = halfW * 0.5;
+        baseY = 1.9 - 2.1*baseScale - 0.1;
+      }
+    }
+    layout();
+    var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 80); });
+
+    /* drag, keys, buttons */
+    var dragYaw = 0, dragVel = 0, dragging = false, lastX = 0;
+    art.addEventListener('pointerdown', function(e){
+      if (e.target.closest && e.target.closest('button')) return;
+      dragging = true; lastX = e.clientX; dragVel = 0; art.classList.add('grabbing');
+      try { art.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    art.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      var dx = e.clientX - lastX; lastX = e.clientX;
+      dragYaw += dx * 0.012; dragVel = dx * 0.012;
+    });
+    function endDrag(){ dragging = false; art.classList.remove('grabbing'); }
+    art.addEventListener('pointerup', endDrag);
+    art.addEventListener('pointercancel', endDrag);
+    art.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft') { dragVel -= 0.05; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { dragVel += 0.05; e.preventDefault(); }
+    });
+    document.getElementById('rot-l').addEventListener('click', function(){ dragVel -= 0.12; });
+    document.getElementById('rot-r').addEventListener('click', function(){ dragVel += 0.12; });
+
+    /* loop */
+    var tx = 0, ty = 0, prev = performance.now(), intro = 0, lastOp = -1, failed = false;
+    function frame(now){
+      if (failed) return;
+      requestAnimationFrame(frame);
+      try {
+        var dt = Math.min((now - prev)/1000, 0.05); prev = now;
+        var t = reduce ? 0 : now/1000;
+        var sy = window.scrollY || 0;
+        var f = Math.min(1, sy / (window.innerHeight * 0.9));
+
+        if (!dragging) { dragYaw += dragVel; dragVel *= 0.93; if (Math.abs(dragVel) < 1e-4) dragVel = 0; }
+        tx += (pointer.x - tx) * 0.06; ty += (pointer.y - ty) * 0.06;
+
+        var idle = reduce ? 0 : Math.sin(t*0.4) * 0.36;
+        var scrollYaw = reduce ? 0 : sy * 0.0022;
+        spin.rotation.y = idle + scrollYaw + dragYaw + tx * 0.3;
+        spin.rotation.x = ty * 0.05;
+
+        var beamA = reduce ? 0.03 : Math.sin(t*0.7) * 0.05;
+        beam.rotation.z = beamA;
+        placePans(beamA);
+        var sw = reduce ? 0 : 1;
+        panL.rotation.z = Math.sin(t*1.3 + 1.0) * 0.03 * sw; panL.rotation.x = Math.sin(t*1.1) * 0.025 * sw;
+        panR.rotation.z = Math.sin(t*1.2 + 2.2) * 0.03 * sw; panR.rotation.x = Math.sin(t*1.0 + 1.4) * 0.025 * sw;
+
+        var floatY = reduce ? 0 : Math.sin(t*0.9) * 0.07;
+        var s = baseScale * (1 - 0.22*f);
+        rig.scale.setScalar(s);
+        if (mobile) rig.position.set(0, baseY + (sy * (2*halfH/window.innerHeight)) * 0.55 + floatY, 0);
+        else rig.position.set(baseX + f*halfW*0.2, baseY + floatY + f*0.6, 0);
+
+        key.position.set(rig.position.x - 5, rig.position.y + 9, rig.position.z + 6);
+        key.target.position.set(rig.position.x, rig.position.y + 1.5, rig.position.z);
+
+        dust.rotation.y = t * 0.02;
+        dust.position.set(tx*0.4, sy*0.0012 + ty*0.2, 0);
+
+        gx += (gtx - gx) * 0.12; gy += (gty - gy) * 0.12;
+        glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+
+        intro = Math.min(1, intro + dt/1.2);
+        var op = (intro * (1 - 0.72*f));
+        if (Math.abs(op - lastOp) > 0.004) { canvas.style.opacity = op.toFixed(3); lastOp = op; }
+
+        renderer.render(scene, camera);
+      } catch (e2) {
+        failed = true; root.classList.add('no-3d'); canvas.style.display = 'none';
+      }
+    }
+    requestAnimationFrame(frame);
+  } catch (e) {
+    root.classList.add('no-3d'); canvas.style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>
