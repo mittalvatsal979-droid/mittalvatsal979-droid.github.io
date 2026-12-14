@@ -689,6 +689,7 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
     var marble = new T.MeshPhysicalMaterial({color:0x0b1226, metalness:0.1, roughness:0.4, clearcoat:0.5, clearcoatRoughness:0.25, envMapIntensity:0.3});
     var burgundy = new T.MeshStandardMaterial({color:0x642b3d, metalness:0.22, roughness:0.34});
     var paper = new T.MeshStandardMaterial({color:0xe9dfca, roughness:0.78});
+    var limestone = new T.MeshStandardMaterial({color:0xb6a99a, metalness:0.08, roughness:0.52});
 
     var rig = new T.Group();
     var spin = new T.Group();
@@ -773,6 +774,29 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
     var gavelPommel = new T.Mesh(new T.SphereGeometry(0.075,16,12), goldSoft);
     gavelPommel.position.x = -0.9; add(gavelPommel,gavel);
 
+    /* restrained courthouse columns frame the scales */
+    function courthouseColumn(x){
+      var column = new T.Group(); column.position.set(x,0,-1.05); spin.add(column);
+      function part(geometry,material,y){
+        var mesh = add(new T.Mesh(geometry,material),column);
+        mesh.position.y = y;
+        return mesh;
+      }
+      part(new T.CylinderGeometry(0.34,0.38,0.12,32),goldSoft,0.08);
+      part(new T.CylinderGeometry(0.28,0.32,0.16,32),limestone,0.22);
+      part(new T.CylinderGeometry(0.22,0.25,2.1,32),limestone,1.35);
+      for(var i=0;i<8;i++){
+        var a=i*Math.PI/4;
+        var flute=part(new T.CylinderGeometry(0.018,0.018,1.82,8),burgundy,1.35);
+        flute.position.x=Math.cos(a)*0.218;
+        flute.position.z=Math.sin(a)*0.218;
+      }
+      part(new T.CylinderGeometry(0.27,0.23,0.12,32),goldSoft,2.48);
+      part(new T.CylinderGeometry(0.34,0.29,0.16,32),limestone,2.62);
+      part(new T.BoxGeometry(0.82,0.12,0.52),burgundy,2.76);
+    }
+    courthouseColumn(-3.2); courthouseColumn(3.2);
+
     /* ground shadow and warm glow */
     var ground = new T.Mesh(new T.PlaneGeometry(40,40), new T.ShadowMaterial({opacity:0.4}));
     ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; rig.add(ground);
@@ -796,10 +820,10 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
     var fill = new T.PointLight(0xffd9a0, 0.9, 30); fill.position.set(4,2.5,7); scene.add(fill);
 
     /* gold dust */
-    var N = 240, dp = new Float32Array(N*3), i;
+    var N = 110, dp = new Float32Array(N*3), i;
     for (i = 0; i < N; i++) { dp[i*3] = (Math.random()-.5)*26; dp[i*3+1] = Math.random()*12 - 2; dp[i*3+2] = (Math.random()-.5)*14 - 2; }
     var dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp,3));
-    var dust = new T.Points(dg, new T.PointsMaterial({color:0xe9cf94, size:0.05, transparent:true, opacity:0.5, depthWrite:false, blending:T.AdditiveBlending}));
+    var dust = new T.Points(dg, new T.PointsMaterial({color:0xe9cf94, size:0.04, transparent:true, opacity:0.3, depthWrite:false, blending:T.AdditiveBlending}));
     scene.add(dust);
 
     /* layout */
@@ -812,11 +836,11 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
       halfW = halfH * camera.aspect;
       mobile = w < 900;
       if (mobile) {
-        baseScale = Math.min(1.05, (halfW*2*0.9)/6.5);
+        baseScale = Math.min(1.05, (halfW*2*0.9)/7.2);
         baseX = 0;
         baseY = 1.9 + 0.40*halfH - 2.1*baseScale;
       } else {
-        baseScale = Math.min((halfW*0.86)/6.5, (halfH*2*0.7)/4.7, 1.15);
+        baseScale = Math.min((halfW*0.86)/7.2, (halfH*2*0.7)/4.7, 1.15);
         baseX = halfW * 0.5;
         baseY = 1.9 - 2.1*baseScale - 0.1;
       }
