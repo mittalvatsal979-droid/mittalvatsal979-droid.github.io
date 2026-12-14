@@ -687,6 +687,8 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
     var goldSoft = new T.MeshStandardMaterial({color:0x9c7425, metalness:1, roughness:0.42});
     var goldTwo = new T.MeshStandardMaterial({color:0xc58f24, metalness:1, roughness:0.32, side:T.DoubleSide});
     var marble = new T.MeshPhysicalMaterial({color:0x0b1226, metalness:0.1, roughness:0.4, clearcoat:0.5, clearcoatRoughness:0.25, envMapIntensity:0.3});
+    var burgundy = new T.MeshStandardMaterial({color:0x642b3d, metalness:0.22, roughness:0.34});
+    var paper = new T.MeshStandardMaterial({color:0xe9dfca, roughness:0.78});
 
     var rig = new T.Group();
     var spin = new T.Group();
@@ -749,6 +751,27 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
       panR.position.set(ARM*c, beam.position.y + ARM*s, 0);
       panL.position.set(-ARM*c, beam.position.y - ARM*s, 0);
     }
+
+    /* small legal-themed accents beside the scales */
+    var bookStack = new T.Group(); bookStack.position.set(-2.45,0.12,0.18); spin.add(bookStack);
+    function book(y, angle){
+      var g = new T.Group(); g.position.y = y; g.rotation.y = angle; bookStack.add(g);
+      var pages = new T.Mesh(new T.BoxGeometry(0.82,0.11,0.55), paper); pages.position.y = 0.07; add(pages,g);
+      var cover = new T.Mesh(new T.BoxGeometry(0.9,0.055,0.62), burgundy); cover.position.y = 0.005; add(cover,g);
+      var back = new T.Mesh(new T.BoxGeometry(0.9,0.045,0.62), burgundy); back.position.y = 0.135; add(back,g);
+      var spine = new T.Mesh(new T.BoxGeometry(0.09,0.16,0.63), goldSoft); spine.position.x = -0.39; spine.position.y = 0.07; add(spine,g);
+    }
+    book(0,0.08); book(0.17,-0.1);
+
+    var gavel = new T.Group(); gavel.position.set(2.42,0.55,0.26); gavel.rotation.z = -0.48; spin.add(gavel);
+    var gavelHead = new T.Mesh(new T.CylinderGeometry(0.14,0.14,0.42,24), burgundy);
+    gavelHead.rotation.z = Math.PI/2; add(gavelHead,gavel);
+    var gavelBand = new T.Mesh(new T.CylinderGeometry(0.145,0.145,0.08,24), goldSoft);
+    gavelBand.rotation.z = Math.PI/2; gavelBand.position.x = 0.12; add(gavelBand,gavel);
+    var gavelHandle = new T.Mesh(new T.CylinderGeometry(0.045,0.065,0.72,18), burgundy);
+    gavelHandle.rotation.z = Math.PI/2; gavelHandle.position.x = -0.52; add(gavelHandle,gavel);
+    var gavelPommel = new T.Mesh(new T.SphereGeometry(0.075,16,12), goldSoft);
+    gavelPommel.position.x = -0.9; add(gavelPommel,gavel);
 
     /* ground shadow and warm glow */
     var ground = new T.Mesh(new T.PlaneGeometry(40,40), new T.ShadowMaterial({opacity:0.4}));
@@ -850,6 +873,11 @@ footer{border-top:1px solid var(--glass-edge);padding-block:2.2rem calc(2.2rem +
         panR.rotation.z = Math.sin(t*1.2 + 2.2) * 0.03 * sw; panR.rotation.x = Math.sin(t*1.0 + 1.4) * 0.025 * sw;
 
         var floatY = reduce ? 0 : Math.sin(t*0.9) * 0.07;
+        if (!reduce) {
+          bookStack.position.y = 0.12 + Math.sin(t*0.8 + 1.2) * 0.035;
+          gavel.position.y = 0.55 + Math.sin(t*0.9 + 2.1) * 0.045;
+          gavel.rotation.z = -0.48 + Math.sin(t*0.55) * 0.025;
+        }
         var s = baseScale * (1 - 0.22*f);
         rig.scale.setScalar(s);
         if (mobile) rig.position.set(0, baseY + (sy * (2*halfH/window.innerHeight)) * 0.55 + floatY, 0);
